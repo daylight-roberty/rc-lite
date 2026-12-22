@@ -1,5 +1,7 @@
 # ------ posh prompt ------
 
+autoload -Uz colors 2>/dev/null && colors 2>/dev/null
+
 # colour settings
 #
 # use named colours: blue, red, green, black, gray, white, magenta, yellow, cyan
@@ -23,16 +25,6 @@ show-xterm-colours() {
 #  run the above function (type 'show-xterm-colours')
 
 
-# the colors function defines the $fg / $bg / $reset_color arrays, so it has to
-# be loaded *before* the COLOUR_* values below are read.  loading it afterwards
-# leaves them expanding to '' and the prompt stays colourless until this file is
-# sourced a second time (when the arrays left over from the first pass finally
-# resolve) -- silently, so it only shows up on a brand new shell
-autoload -Uz colors 2>/dev/null && colors 2>/dev/null
-
-# prompt escapes are used for the defaults so the prompt is still coloured even
-# when the colors function is unavailable (e.g. a minimal install shipped
-# without the standard zsh functions directory)
 COLOUR_USERNAME='%F{green}'
 COLOUR_AT='%F{white}'
 COLOUR_HOST='%F{default}'
@@ -54,8 +46,6 @@ STATIC_PROMPT=''
 # these lines allow dual width nerd font characters, else chaos ensues
 export LANG="${LANG:-C.UTF-8}"
 export LC_ALL="${LC_ALL:-${LANG}}"
-# (the colors function used to be loaded here -- it now lives at the top of the
-# file so the COLOUR_* values above can resolve $fg/$reset_color on first run)
 
 # finally, we build out the actual prompt
 PROMPT=$'\n'"${COLOUR_USERNAME}%n ${COLOUR_AT}@ %B${COLOUR_HOST}%m%f"$'\n'"%B${COLOUR_PATH}%~%f ${COLOUR_PROMPT}${STATIC_PROMPT} > %f${COLOUR_RESET}"
