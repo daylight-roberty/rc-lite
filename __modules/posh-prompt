@@ -48,4 +48,4 @@ export LANG="${LANG:-C.UTF-8}"
 export LC_ALL="${LC_ALL:-${LANG}}"
 
 # finally, we build out the actual prompt
-PROMPT=$'\n'"${COLOUR_USERNAME}%n ${COLOUR_AT}@ %B${COLOUR_HOST}%m%f"$'\n'"%B${COLOUR_PATH}%~%f ${COLOUR_PROMPT}${STATIC_PROMPT} > %f${COLOUR_RESET}"
+PROMPT=$'\n'"${COLOUR_USERNAME}%n ${COLOUR_AT}@ %B${COLOUR_HOST}%m%f"$'\n'"%B${COLOUR_PATH}%~%f ${COLOUR_PROMPT}${STATIC_PROMPT} %f${COLOUR_PATH}> %f${COLOUR_RESET}"
